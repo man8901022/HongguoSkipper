@@ -1,0 +1,39 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Android Studio 同步会在各项目中请求 prepareKotlinBuildScriptModel 任务，
+// 缺失时同步报 "Task not found"。幂等注册：存在则跳过，避免 DuplicateTaskException。
+if (!tasks.names.contains('prepareKotlinBuildScriptModel')) {
+    tasks.register('prepareKotlinBuildScriptModel') {}
+}
+
+android {
+    namespace 'com.example.hongguoskipper'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.example.hongguoskipper"
+        minSdk 23
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// 依赖说明：ML Kit 中文文字识别（bundled 版本，模型打包进 APK，离线可用，不依赖 GMS），
+// 用于截屏 OCR 识别"上滑继续看短剧/点击进入直播间"等自绘广告文字
+dependencies {
+    implementation 'com.google.mlkit:text-recognition-chinese:16.0.1'
+}

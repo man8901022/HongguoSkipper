@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_page"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingLeft="@dimen/page_padding_h"
+        android:paddingRight="@dimen/page_padding_h"
+        android:paddingTop="@dimen/page_padding_top"
+        android:paddingBottom="@dimen/page_padding_bottom">
+
+        <!-- 标题区 -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🍒 红果跳广告"
+            android:textColor="#C62828"
+            android:textSize="@dimen/title_text_size"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="看短剧时自动跳过广告 · 离线识别 · 不收集任何数据"
+            android:textColor="#A1887F"
+            android:textSize="@dimen/subtitle_text_size" />
+
+        <!-- 状态卡片 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/card_gap"
+            android:background="@drawable/card_bg"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="@dimen/card_padding_h"
+            android:paddingRight="@dimen/card_padding_h"
+            android:paddingTop="@dimen/card_padding_v"
+            android:paddingBottom="@dimen/card_padding_v">
+
+            <View
+                android:id="@+id/dotStatus"
+                android:layout_width="@dimen/dot_size"
+                android:layout_height="@dimen/dot_size"
+                android:background="@drawable/dot_bg" />
+
+            <TextView
+                android:id="@+id/tvStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="12dp"
+                android:text="检查服务状态中…"
+                android:textSize="@dimen/status_text_size" />
+        </LinearLayout>
+
+        <!-- 主开关卡片 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/card_gap"
+            android:background="@drawable/card_bg"
+            android:orientation="vertical"
+            android:paddingLeft="@dimen/card_padding_h"
+            android:paddingRight="@dimen/card_padding_h"
+            android:paddingTop="@dimen/card_padding_v"
+            android:paddingBottom="@dimen/card_padding_v">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="自动跳广告"
+                    android:textColor="#333333"
+                    android:textSize="@dimen/switch_title_size"
+                    android:textStyle="bold" />
+
+                <Switch
+                    android:id="@+id/swOcr"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:thumbTint="@drawable/switch_thumb"
+                    android:trackTint="@drawable/switch_track" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="3dp"
+                android:text="检测到屏幕底部出现「上滑继续看短剧」时，自动上滑退出广告。\n\n打开 App 会自动弹出录屏授权，点「立即开始」即可（系统限制，每次都要确认一次）。"
+                android:textColor="#8A8A8A"
+                android:textSize="@dimen/body_text_size" />
+
+            <!-- OCR 一键开启按钮：独立于开关，用于一键拉起/恢复识别 -->
+            <Button
+                android:id="@+id/btnStartOcr"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/button_height"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/btn_primary"
+                android:stateListAnimator="@null"
+                android:text="开启 OCR 识别（一键启动 / 恢复）"
+                android:textColor="#FFFFFF"
+                android:textSize="@dimen/button_text_size"
+                android:textStyle="bold" />
+
+            <!-- 静默恢复成功后是否自动切回红果（默认开） -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="恢复后自动切回红果"
+                    android:textColor="#555555"
+                    android:textSize="@dimen/body_text_size" />
+
+                <Switch
+                    android:id="@+id/swAutoSwitch"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:thumbTint="@drawable/switch_thumb"
+                    android:trackTint="@drawable/switch_track" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="OCR 关闭后自动静默恢复（无需重新授权），恢复成功后自动切回下方选中的 App。"
+                android:textColor="#A1887F"
+                android:textSize="@dimen/guide_text_size" />
+
+            <RadioGroup
+                android:id="@+id/rgSwitchTarget"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/rbTargetAuto"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="跟随最近"
+                    android:textColor="#555555"
+                    android:textSize="@dimen/body_text_size" />
+
+                <RadioButton
+                    android:id="@+id/rbTargetShort"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="红果短剧"
+                    android:textColor="#555555"
+                    android:textSize="@dimen/body_text_size" />
+
+                <RadioButton
+                    android:id="@+id/rbTargetComic"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="红果漫剧"
+                    android:textColor="#555555"
+                    android:textSize="@dimen/body_text_size" />
+            </RadioGroup>
+        </LinearLayout>
+
+        <!-- 悬浮窗控制台卡片 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/card_gap"
+            android:background="@drawable/card_bg"
+            android:orientation="vertical"
+            android:paddingLeft="@dimen/card_padding_h"
+            android:paddingRight="@dimen/card_padding_h"
+            android:paddingTop="@dimen/card_padding_v"
+            android:paddingBottom="@dimen/card_padding_v">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="悬浮窗控制台"
+                    android:textColor="#333333"
+                    android:textSize="@dimen/switch_title_size"
+                    android:textStyle="bold" />
+
+                <Switch
+                    android:id="@+id/swFloat"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:thumbTint="@drawable/switch_thumb"
+                    android:trackTint="@drawable/switch_track" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="3dp"
+                android:text="开启后在任意界面实时显示状态（无障碍/OCR/红果前台/最近命中/最近动作）。浮窗可拖动、点表头折叠，底部按钮可打开App或关闭浮窗。\n首次开启需授权「显示悬浮窗」。"
+                android:textColor="#8A8A8A"
+                android:textSize="@dimen/body_text_size" />
+
+            <!-- 控制台是否滚动显示 OCR 全文（默认开） -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="控制台滚动信息"
+                    android:textColor="#555555"
+                    android:textSize="@dimen/body_text_size" />
+
+                <Switch
+                    android:id="@+id/swConsoleScroll"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:thumbTint="@drawable/switch_thumb"
+                    android:trackTint="@drawable/switch_track" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="开启后，控制台在展开 / 最小化时都会滚动显示完整 OCR 文字；关闭则只显示精简状态。"
+                android:textColor="#A1887F"
+                android:textSize="@dimen/guide_text_size" />
+        </LinearLayout>
+
+        <!-- 自定义命中标签卡片 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/card_gap"
+            android:background="@drawable/card_bg"
+            android:orientation="vertical"
+            android:paddingLeft="@dimen/card_padding_h"
+            android:paddingRight="@dimen/card_padding_h"
+            android:paddingTop="@dimen/card_padding_v"
+            android:paddingBottom="@dimen/card_padding_v">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="自定义命中标签"
+                android:textColor="#333333"
+                android:textSize="@dimen/switch_title_size"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="3dp"
+                android:text="OCR 截屏文字包含任一标签就按广告处理：底部出现 → 自动上滑；右上角出现 → 视为「广告」标识。改完立即生效，无需重启。"
+                android:textColor="#8A8A8A"
+                android:textSize="@dimen/body_text_size" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/etKeyword"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@null"
+                    android:hint="输入关键词，如：立即领取"
+                    android:imeOptions="actionDone"
+                    android:inputType="text"
+                    android:maxLines="1"
+                    android:textSize="@dimen/body_text_size" />
+
+                <Button
+                    android:id="@+id/btnAddKeyword"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="8dp"
+                    android:background="@drawable/btn_primary"
+                    android:minWidth="0dp"
+                    android:paddingLeft="16dp"
+                    android:paddingRight="16dp"
+                    android:stateListAnimator="@null"
+                    android:text="添加"
+                    android:textColor="#FFFFFF"
+                    android:textSize="@dimen/body_text_size" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/llKeywords"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:orientation="vertical" />
+        </LinearLayout>
+
+        <!-- 无障碍引导按钮 -->
+        <Button
+            android:id="@+id/btnOpenSettings"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/button_height"
+            android:layout_marginTop="@dimen/card_gap"
+            android:background="@drawable/btn_primary"
+            android:stateListAnimator="@null"
+            android:text="去开启无障碍服务（必开）"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/button_text_size"
+            android:textStyle="bold" />
+
+        <!-- 使用说明 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/card_gap"
+            android:layout_marginLeft="4dp"
+            android:lineSpacingExtra="4dp"
+            android:text="@string/usage_guide"
+            android:textColor="#9E9E9E"
+            android:textSize="@dimen/guide_text_size" />
+
+    </LinearLayout>
+</ScrollView>

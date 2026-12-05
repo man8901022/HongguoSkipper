@@ -1,0 +1,24 @@
+# Gradle / Android 构建产物（含大量 APK、JAR）
+.gradle/
+build/
+*/build/
+local.properties
+app/local.properties
+*.apk
+*.aab
+
+# 逆向/分析产物
+build/n1_voice/
+*.jar
+*.zip
+
+# IDE / 系统
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# 密钥
+*.jks
+*.keystore

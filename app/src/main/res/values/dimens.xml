@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 手机默认尺寸 -->
+    <dimen name="page_padding_h">22dp</dimen>
+    <dimen name="page_padding_top">36dp</dimen>
+    <dimen name="page_padding_bottom">28dp</dimen>
+    <dimen name="title_text_size">30sp</dimen>
+    <dimen name="subtitle_text_size">13sp</dimen>
+    <dimen name="status_text_size">15sp</dimen>
+    <dimen name="switch_title_size">19sp</dimen>
+    <dimen name="body_text_size">13sp</dimen>
+    <dimen name="guide_text_size">13sp</dimen>
+    <dimen name="button_height">52dp</dimen>
+    <dimen name="button_text_size">15sp</dimen>
+    <dimen name="card_padding_h">20dp</dimen>
+    <dimen name="card_padding_v">18dp</dimen>
+    <dimen name="card_gap">16dp</dimen>
+    <dimen name="card_radius">20dp</dimen>
+    <dimen name="dot_size">12dp</dimen>
+</resources>

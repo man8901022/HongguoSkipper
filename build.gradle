@@ -1,0 +1,13 @@
+// 根 build.gradle
+plugins {
+    id 'com.android.application' version '8.7.3' apply false
+}
+
+// Android Studio 同步时会按名称请求 prepareKotlinBuildScriptModel 任务，
+// 但该任务是否存在取决于 Gradle/AGP 版本组合：
+//  - 缺失时报 TaskSelectionException: not found
+//  - 重复注册时报 DuplicateTaskException
+// 幂等写法两种情况都能兼容：先查再注册。
+if (!tasks.names.contains('prepareKotlinBuildScriptModel')) {
+    tasks.register('prepareKotlinBuildScriptModel') {}
+}

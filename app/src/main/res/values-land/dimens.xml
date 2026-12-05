@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 横屏（含平板横屏）：纵向空间宝贵，收紧上下留白 -->
+    <dimen name="page_padding_top">20dp</dimen>
+    <dimen name="page_padding_bottom">20dp</dimen>
+</resources>

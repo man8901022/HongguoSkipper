@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+    <!-- API 34+ 起启动 specialUse 类型前台服务必须声明此权限（悬浮窗控制台用，缺失会在 Android 15 平板上崩溃） -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- 悬浮窗控制台：在任意界面上方显示实时运行状态 -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <!-- 恢复通知全屏意图：OCR 意外停止时亮屏弹出，一键恢复 -->
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+
+    <!-- Android 11+ package visibility：targetSdk 34 下必须声明才能用 getPackageInfo /
+         getLaunchIntentForPackage 查到并拉起红果（否则一律返回 null，自动切回失效） -->
+    <queries>
+        <package android:name="com.phoenix.read" />   <!-- 红果免费短剧 -->
+        <package android:name="com.kylin.read" />     <!-- 红果免费漫剧 -->
+        <package android:name="com.alibaba.rhino" />  <!-- 红果广告容器 -->
+        <package android:name="com.dragon.read" />    <!-- 番茄小说 -->
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
+    <!-- 手机 + 平板（含大屏/折叠屏）均支持，不锁定方向、可调整窗口大小 -->
+    <supports-screens
+        android:largeScreens="true"
+        android:normalScreens="true"
+        android:smallScreens="true"
+        android:xlargeScreens="true" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|density"
+            android:exported="true"
+            android:resizeableActivity="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 无障碍服务：负责执行上滑手势 + 跟踪前台包名（判断红果是否在前台） -->
+        <service
+            android:name=".SkipAccessibilityService"
+            android:exported="false"
+            android:label="@string/service_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
+        </service>
+
+        <!-- 截屏 OCR：识别屏幕底部「上滑继续看短剧」，命中自动上滑（需要每次授权录屏） -->
+        <service
+            android:name=".OcrSkipService"
+            android:exported="false"
+            android:foregroundServiceType="mediaProjection" />
+
+        <!-- 悬浮窗控制台：实时显示无障碍/OCR/红果前台等状态（specialUse 类型用于 API 34 前台服务声明） -->
+        <service
+            android:name=".FloatingConsoleService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.service.foreground.SPECIAL_USE_FGS_SUBTYPE"
+                android:value="floating monitoring console" />
+        </service>
+
+        <!-- 开机 / 应用更新后提醒重新开启自动跳广告 -->
+        <receiver
+            android:name=".BootRecoveryReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+
+</manifest>

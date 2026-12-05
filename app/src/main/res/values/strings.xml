@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">红果跳广告</string>
+    <string name="service_label">红果跳广告服务</string>
+    <string name="service_summary">自动上滑跳过红果广告</string>
+    <string name="service_description">开启后，本服务负责执行上滑手势（截屏识别到红果底部出现"上滑继续看短剧"时自动上滑退出广告）。本服务不收集任何数据，不上传任何内容。</string>
+
+    <string name="usage_guide">使用方法：\n1. 首次使用：点上方按钮，在系统设置开启「红果跳广告服务」\n2. 之后每次打开本 App，会自动弹出录屏授权，点「立即开始」即可（系统限制，每次都要确认）\n3. 打开红果看剧，底部出现「上滑继续看短剧」时会自动上滑跳过\n\n说明：\n· 广告画面由红果播放器自绘，只有截屏识别能"看"到它\n· 仅在红果前台时截屏，其他应用下自动待机省电\n· 看完剧建议关掉开关（每 2 秒截屏一次会耗电）\n\n免责声明：仅供个人学习与日常使用，使用产生的一切后果由使用者自行承担。</string>
+</resources>
